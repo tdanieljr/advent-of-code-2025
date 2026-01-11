@@ -33,7 +33,6 @@ func day1a() {
 }
 
 func day1b() {
-	//var wraps int
 	f, err := os.Open("input.txt")
 	if err != nil {
 		panic(err)
@@ -63,9 +62,7 @@ func day1b() {
 				if start == -1 {
 					start = 99
 				}
-
 			}
-
 		}
 	}
 

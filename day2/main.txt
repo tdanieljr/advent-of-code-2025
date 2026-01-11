@@ -1,0 +1,112 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"slices"
+	"strconv"
+	"strings"
+)
+
+func isPatternP1(i int) bool {
+	s := fmt.Sprint(i)
+	return s[:len(s)/2] == s[len(s)/2:]
+}
+func day2part1() {
+	fmt.Printf("Getting day2 input:\n")
+	input := getInput("input.txt")
+	total := 0
+	for _, s := range input {
+
+		for i := s[0]; i <= s[1]; i++ {
+			if isPatternP1(i) {
+				total += i
+			}
+
+		}
+	}
+	fmt.Printf("Part 1 Total: %v\n", total)
+}
+
+func isPatternP2(i int) bool {
+	s := fmt.Sprint(i)
+	if len(s) == 1 {
+		return false
+	}
+	charSet := make(map[rune]bool)
+	for _, a := range s {
+		charSet[a] = true
+	}
+	if len(charSet) == 1 {
+		return true
+	}
+	sArray := strings.Split(s, "")
+	for chunksize := 2; chunksize <= len(s)/2; chunksize++ {
+		if len(s)%chunksize != 0 {
+			continue
+		}
+		subStrings := make([]string, 0)
+		for c := range slices.Chunk(sArray, len(s)/chunksize) {
+			subStrings = append(subStrings, strings.Join(c, ""))
+
+		}
+		if len(slices.Compact(subStrings)) == 1 {
+			return true
+		}
+	}
+	return false
+}
+func day2part2(p string) {
+	fmt.Printf("Getting day2 input:\n")
+	input := getInput(p)
+	total := 0
+	for _, s := range input {
+		for i := s[0]; i <= s[1]; i++ {
+			if isPatternP2(i) {
+				total += i
+			}
+
+		}
+	}
+	fmt.Printf("Part 2 Total: %v\n", total)
+}
+
+func getInput(p string) [][]int {
+	var input []string
+	f, err := os.Open(p)
+	if err != nil {
+		panic(err)
+	}
+	defer f.Close()
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		s := scanner.Text()
+		input = strings.Split(s, ",")
+	}
+	out := make([][]int, 0)
+	for _, v := range input {
+		start, err := strconv.Atoi(strings.Split(v, "-")[0])
+		if err != nil {
+			panic(err)
+		}
+		end, err := strconv.Atoi(strings.Split(v, "-")[1])
+		if err != nil {
+			panic(err)
+		}
+		out = append(out, []int{start, end})
+
+	}
+	return out
+
+}
+
+func main() {
+	fmt.Printf("Solving day2 part 1:\n")
+	day2part1()
+	//17077011375
+	fmt.Printf("Solving day2 part 2:\n")
+	day2part2("input.txt")
+	//36037497037
+
+}

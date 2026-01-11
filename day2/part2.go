@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"slices"
-	"strconv"
 	"strings"
 )
 
@@ -40,16 +39,7 @@ func day2part2(p string) {
 	input := getInput(p)
 	total := 0
 	for _, s := range input {
-		start, err := strconv.Atoi(strings.Split(s, "-")[0])
-		if err != nil {
-			panic(err)
-		}
-		end, err := strconv.Atoi(strings.Split(s, "-")[1])
-		if err != nil {
-			panic(err)
-		}
-
-		for i := start; i <= end; i++ {
+		for i := s[0]; i <= s[1]; i++ {
 			if isPatternP2(i) {
 				total += i
 			}
